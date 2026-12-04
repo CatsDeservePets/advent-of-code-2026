@@ -12,16 +12,10 @@ let count_ids ids =
   counts
 
 let top_ids counts =
-  let entries = Hashtbl.to_seq counts |> List.of_seq in
-  List.sort (fun a b -> Int.compare (snd b) (snd a)) entries
+  Hashtbl.to_seq counts |> List.of_seq
+  |> List.sort (fun a b -> Int.compare (snd b) (snd a))
   |> List.take 3 |> List.map fst
 
 let () =
-  let ids = read_ids "example.txt" in
-  let counts = count_ids ids in
-  let top_3 = top_ids counts in
-  let product = List.fold_left ( * ) 1 top_3 in
-  List.iter (Printf.printf "%d\n") ids;
-  Hashtbl.iter (Printf.printf "%d: %d\n") counts;
-  List.iter (Printf.printf "%d\n") top_3;
-  Printf.printf "%d\n" product
+  read_ids "example.txt" |> count_ids |> top_ids |> List.fold_left ( * ) 1
+  |> Printf.printf "%d\n"
