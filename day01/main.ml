@@ -20,6 +20,8 @@ let () =
   let ids = read_ids "example.txt" in
   let counts = count_ids ids in
   let top_3 = top_ids counts in
+  let product = List.fold_left ( * ) 1 top_3 in
   List.iter (Printf.printf "%d\n") ids;
   Hashtbl.iter (Printf.printf "%d: %d\n") counts;
-  List.iter (Printf.printf "%d\n") top_3
+  List.iter (Printf.printf "%d\n") top_3;
+  Printf.printf "%d\n" product
