@@ -6,16 +6,19 @@ let count_ids ids =
   let counts = Hashtbl.create 16 in
   List.iter
     (fun id ->
-      let n = Option.value (Hashtbl.find_opt counts id) ~default:0 in
+      let n = Hashtbl.find_opt counts id |> Option.value ~default:0 in
       Hashtbl.replace counts id (n + 1))
     ids;
   counts
 
-let top_ids counts =
+let sort_by_count counts =
   Hashtbl.to_seq counts |> List.of_seq
-  |> List.sort (fun a b -> Int.compare (snd b) (snd a))
-  |> List.take 3 |> List.map fst
+  |> List.sort (fun a b -> Int.compare (snd a) (snd b))
+  |> List.map fst
+
+let product = List.fold_left ( * ) 1
 
 let () =
-  read_ids "example.txt" |> count_ids |> top_ids |> List.fold_left ( * ) 1
-  |> Printf.printf "%d\n"
+  let ids = read_ids "input.txt" |> count_ids |> sort_by_count in
+  Printf.printf "Part 1: %d\n" (ids |> List.rev |> List.take 3 |> product);
+  Printf.printf "Part 2: %d\n" (ids |> List.take 3 |> product)
