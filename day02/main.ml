@@ -22,4 +22,10 @@ let distance instructions =
     instructions
   |> fst
 
+let () =
+  assert (distance "obbvb" = 16);
+  assert (distance "roygbv" = 11);
+  assert (distance "vbgyor" = 30);
+  assert (distance "vvvvvv" = 35)
+
 let () = read_program "input.txt" |> distance |> Printf.printf "Distance: %d\n"
