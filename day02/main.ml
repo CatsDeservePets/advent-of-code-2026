@@ -22,10 +22,21 @@ let distance instructions =
     instructions
   |> fst
 
+let rearrange instructions =
+  instructions |> String.to_seq |> List.of_seq
+  |> List.sort (fun a b ->
+      let c1 = color a and c2 = color b in
+      Int.compare (move (color 'r') c2) (move (color 'r') c1))
+  |> List.to_seq |> String.of_seq
+
 let () =
   assert (distance "obbvb" = 16);
   assert (distance "roygbv" = 11);
   assert (distance "vbgyor" = 30);
-  assert (distance "vvvvvv" = 35)
+  assert (distance "vvvvvv" = 35);
+  assert (rearrange "vrvbvg" = "rvvvbg")
 
-let () = read_program "input.txt" |> distance |> Printf.printf "Distance: %d\n"
+let () =
+  let instructions = read_program "input.txt" in
+  Printf.printf "Part 1: %d\n" (instructions |> distance);
+  Printf.printf "Part 2: %d\n" (instructions |> rearrange |> distance)
