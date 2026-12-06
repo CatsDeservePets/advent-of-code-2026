@@ -10,6 +10,27 @@ let is_tree grid ~row ~col =
   && col < String.length grid.(row)
   && grid.(row).[col] = '#'
 
+let count_squares grid =
+  let find_trees = String.rfind_all ~sub:"#" List.cons in
+  Array.iteri
+    (fun row line ->
+      let rec check = function
+        | [] -> ()
+        | left :: rest ->
+            List.iter
+              (fun right ->
+                let down = row + (right - left) in
+                if
+                  is_tree grid ~row:down ~col:left
+                  && is_tree grid ~row:down ~col:right
+                then print_endline "Found square!")
+              rest;
+            check rest
+      in
+      check (find_trees line []))
+    grid
+
 let () =
   let grid = read_map "example.txt" in
-  show grid
+  show grid;
+  count_squares grid
