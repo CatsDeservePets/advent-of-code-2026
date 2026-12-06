@@ -1,12 +1,8 @@
 let read_map filename =
   In_channel.with_open_text filename In_channel.input_lines |> Array.of_list
 
+let show grid = Array.iter print_endline grid
+
 let () =
-  let forest = read_map "example.txt" in
-  Array.iteri
-    (fun row line ->
-      String.iteri
-        (fun col cell -> Printf.printf "(%d, %d): %c" row col cell)
-        line;
-      print_endline "")
-    forest
+  let grid = read_map "example.txt" in
+  show grid
