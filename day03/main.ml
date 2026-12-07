@@ -8,6 +8,7 @@ let is_tree grid ~row ~col =
   && col < String.length grid.(row)
   && grid.(row).[col] = '#'
 
+(* collect tree positions from top to bottom, left to right *)
 let find_trees grid =
   grid
   |> Array.mapi (fun row line ->
@@ -23,11 +24,14 @@ let count_squares grid =
           (fun (r2, c2) ->
             let dr = r2 - r1 and dc = c2 - c1 in
             if
+              (* avoid counting the same square twice *)
               dc > 0
+              (* rotate by 90 degrees to find the other two corners *)
               && is_tree grid ~row:(r1 + dc) ~col:(c1 - dr)
               && is_tree grid ~row:(r2 + dc) ~col:(c2 - dr)
             then (
               incr total;
+              (* count grid-aligned squares separately *)
               if dr = 0 then incr aligned))
           rest;
         check rest
