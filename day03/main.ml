@@ -10,28 +10,34 @@ let is_tree grid ~row ~col =
   && col < String.length grid.(row)
   && grid.(row).[col] = '#'
 
+let find_trees grid =
+  grid
+  |> Array.mapi (fun row line ->
+      String.rfind_all ~sub:"#" (fun col trees -> (row, col) :: trees) line [])
+  |> Array.to_list |> List.concat
+
 let count_squares grid =
-  let n = ref 0 in
-  let find_trees = String.rfind_all ~sub:"#" List.cons in
-  Array.iteri
-    (fun row line ->
-      let rec check = function
-        | [] -> ()
-        | left :: rest ->
-            List.iter
-              (fun right ->
-                let down = row + (right - left) in
-                if
-                  is_tree grid ~row:down ~col:left
-                  && is_tree grid ~row:down ~col:right
-                then incr n)
-              rest;
-            check rest
-      in
-      check (find_trees line []))
-    grid;
-  !n
+  let aligned = ref 0 and total = ref 0 in
+  let rec check = function
+    | [] -> ()
+    | (r1, c1) :: rest ->
+        List.iter
+          (fun (r2, c2) ->
+            let dr = r2 - r1 and dc = c2 - c1 in
+            if
+              dc > 0
+              && is_tree grid ~row:(r1 + dc) ~col:(c1 - dr)
+              && is_tree grid ~row:(r2 + dc) ~col:(c2 - dr)
+            then (
+              incr total;
+              if dr = 0 then incr aligned))
+          rest;
+        check rest
+  in
+  check (find_trees grid);
+  (!aligned, !total)
 
 let () =
-  let grid = read_map "input.txt" in
-  Printf.printf "Squares: %d\n" (count_squares grid)
+  let part1, part2 = read_map "input.txt" |> count_squares in
+  Printf.printf "Part 1: %d\n" part1;
+  Printf.printf "Part 2: %d\n" part2
