@@ -10,8 +10,7 @@ let does_print barcode n =
     else
       match barcode.[i] with
       | '?' -> check known (i + n)
-      | c when known = '?' || known = c -> check c (i + n)
-      | _ -> false
+      | c -> (known = '?' || known = c) && check c (i + n)
   in
   Seq.init n Fun.id |> Seq.for_all (check '?')
 
