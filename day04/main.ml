@@ -21,4 +21,6 @@ let find_fewest_instructions barcode =
 let () =
   let barcodes = read_barcodes "input.txt" in
   Printf.printf "Part 1: %d\n"
-    (barcodes |> List.map find_fewest_instructions |> sum)
+    (barcodes |> List.map find_fewest_instructions |> sum);
+  Printf.printf "Part 2: %d\n"
+    (barcodes |> String.concat "" |> find_fewest_instructions)
