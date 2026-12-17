@@ -3,7 +3,7 @@ let read_barcodes filename =
 
 let sum = List.fold_left ( + ) 0
 
-let does_print barcode n =
+let can_print barcode n =
   let len = String.length barcode in
   let rec check known i =
     if i >= len then true
@@ -15,7 +15,7 @@ let does_print barcode n =
   Seq.init n Fun.id |> Seq.for_all (check '?')
 
 let find_fewest_instructions barcode =
-  let rec find n = if does_print barcode n then n else find (n + 1) in
+  let rec find n = if can_print barcode n then n else find (n + 1) in
   find 1
 
 let () =
